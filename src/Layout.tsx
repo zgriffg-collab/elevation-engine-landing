@@ -59,7 +59,7 @@ export default function Layout() {
     .filter(Boolean)
     .join(" · ");
 
-  const title = `${brand.brandName} — ${brand.tagline}`;
+  const title = brand.homeTitle;
   const ogImageUrl = brand.ogImage.startsWith("http")
     ? brand.ogImage
     : brand.siteUrl + brand.ogImage;

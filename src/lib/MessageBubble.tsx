@@ -249,6 +249,7 @@ export function WinToast({
           <img
             src="/emoji/party-popper.png"
             alt=""
+            aria-hidden="true"
             className="w-7 h-7 shrink-0"
           />
           <div className="flex-1 min-w-0">

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite-react-ssg build && node -e \"require('fs').copyFileSync('dist/404/index.html','dist/404.html')\"",
+    "build": "tsc && vite-react-ssg build && node scripts/postbuild.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

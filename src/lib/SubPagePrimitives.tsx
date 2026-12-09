@@ -59,6 +59,7 @@ export function FeatureEmoji({
       className={`femoji femoji-${size} ${isAnimated ? "femoji-animated" : "femoji-static"}`}
       src={path}
       alt=""
+      aria-hidden="true"
       loading="lazy"
       decoding="async"
       style={
