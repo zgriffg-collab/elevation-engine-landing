@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { Head } from "vite-react-ssg";
 import { motion, AnimatePresence } from "framer-motion";
 import MessageBubble, {
   DateDivider,
@@ -654,6 +655,15 @@ const SECTION_COMPONENTS: Record<SectionKey, React.ComponentType> = {
   finalCta: FinalCta,
 };
 
+const HOME_CANONICAL = `${brand.siteUrl}/`;
+const HOME_ORG_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand.brandName,
+  url: HOME_CANONICAL,
+  logo: `${brand.siteUrl}${brand.logo}`,
+};
+
 export default function App() {
   const { search } = useLocation();
   // The configured layout renders into the static HTML; a ?layout= preview
@@ -668,6 +678,12 @@ export default function App() {
 
   return (
     <>
+      <Head>
+        <link rel="canonical" href={HOME_CANONICAL} />
+        <script type="application/ld+json">
+          {JSON.stringify(HOME_ORG_JSONLD)}
+        </script>
+      </Head>
       <Nav />
       <div className="orb-stage relative">
         <OrbField />

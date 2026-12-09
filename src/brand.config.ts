@@ -41,11 +41,16 @@ export interface BrandConfig {
 
   /* ---- Identity ---------------------------------------------------------- */
   brandName: string;
-  /** One-line product descriptor used in meta + footer. */
+  /** One-line product descriptor used as the meta description and in the footer. */
   tagline: string;
+  /** Home page document title (browser tab and Google). Keep it under 60
+   *  characters, with the brand name first — Google truncates longer titles.
+   *  The longer tagline stays in the meta description. */
+  homeTitle: string;
   /** Bare domain, no protocol. e.g. "yourbrand.com" */
   domain: string;
-  /** Full canonical site URL, with protocol, no trailing slash. */
+  /** Full canonical site URL, with protocol, no trailing slash.
+   *  Canonical tags, Open Graph and the sitemap all use this host. */
   siteUrl: string;
   /** Where "Log in" / dashboard CTAs point (your white-label app domain). */
   appUrl: string;
@@ -286,8 +291,10 @@ export const brand: BrandConfig = {
 
   brandName: "Elevation Engine",
   tagline: "The AI sales agent that books calls and closes deals in your DMs.",
+  homeTitle: "Elevation Engine | AI Sales Agent That Closes in DMs",
   domain: "elevationengineco.com",
-  siteUrl: "https://elevationengineco.com",
+  // Public site is served on www. Canonicals, Open Graph and the sitemap use this.
+  siteUrl: "https://www.elevationengineco.com",
   appUrl: "https://chat.elevationengineco.com/v2",
   supportEmail: "support@elevationengineco.com",
   helpUrl: "https://help.elevationengineco.com",
