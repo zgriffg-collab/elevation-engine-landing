@@ -14,5 +14,12 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Elevation Engine floating chat widget. Lives in the HTML shell so it
+         loads once on every pre-rendered page; client-side route changes keep
+         the same document, so the widget is not injected again. -->
+    <script
+      src="https://chat.elevationengineco.com/v1/chat-widget/A0lr2fhOdNmoz0ZoOIuy?agent=x2kazZNi9egZJStQYfF1"
+      defer
+    ></script>
   </body>
 </html>
