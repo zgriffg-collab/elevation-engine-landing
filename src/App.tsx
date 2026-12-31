@@ -33,6 +33,7 @@ import { previewTheme, previewLayout } from "./lib/previewMode";
 import { FeatureEmoji } from "./lib/SubPagePrimitives";
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
+import DemoReel from "./lib/DemoReel";
 
 // ----- inline SVG channel icons -----
 const IconWhatsApp = ({ size = 16 }: { size?: number }) => (
@@ -857,6 +858,7 @@ function Hero({ variant }: { variant: HeroVariant }) {
                 {brand.hero.subhead}
               </motion.p>
               <HeroCtas center={false} />
+              <DemoReel />
               <HeroChannelPills center={false} />
             </div>
             <motion.div
@@ -920,6 +922,7 @@ function Hero({ variant }: { variant: HeroVariant }) {
             )}
           </motion.div>
           <HeroCtas />
+          <DemoReel />
           <HeroChannelPills />
           <HeroKpis />
         </motion.div>
@@ -953,6 +956,7 @@ function Hero({ variant }: { variant: HeroVariant }) {
             {brand.hero.subhead}
           </motion.p>
           <HeroCtas />
+          <DemoReel />
           <HeroChannelPills />
           <HeroKpis delay={0.3} />
         </motion.div>
@@ -990,6 +994,7 @@ function Hero({ variant }: { variant: HeroVariant }) {
         </motion.p>
 
         <HeroCtas />
+        <DemoReel />
         <HeroChannelPills />
 
         {/* Dashboard showcase */}
@@ -2423,8 +2428,14 @@ function FinalCta({
                 href={primaryHref}
                 className="btn-primary inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold px-5 sm:px-7 py-3 sm:py-4 rounded-2xl whitespace-nowrap"
               >
-                <span className="sm:hidden">{primaryLabelMobile}</span>
-                <span className="hidden sm:inline">{primaryLabel}</span>
+                {primaryLabelMobile === primaryLabel ? (
+                  primaryLabel
+                ) : (
+                  <>
+                    <span className="sm:hidden">{primaryLabelMobile}</span>
+                    <span className="hidden sm:inline">{primaryLabel}</span>
+                  </>
+                )}
                 <ArrowRight />
               </a>
               {secondaryHref && secondaryLabel && (
