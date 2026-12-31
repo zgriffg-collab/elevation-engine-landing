@@ -128,6 +128,14 @@ export interface BrandConfig {
     kpis: Array<{ value: string; label: string; highlight?: boolean }>;
   };
 
+  /* ---- Homepage demo reel (shown under the hero CTA) --------------------- */
+  demoReel: {
+    heading: string;
+    caption: string;
+    videoSrc: string;
+    posterSrc: string;
+  };
+
   /* ---- "AI sales agent vs regular chatbot" comparison -------------------- */
   comparison: {
     eyebrow: string;
@@ -405,6 +413,14 @@ export const brand: BrandConfig = {
       { value: "5", label: "channels, one inbox" },
       { value: "15 min", label: "to go live" },
     ],
+  },
+
+  demoReel: {
+    heading: "See it in action: a Dayton medspa demo",
+    caption:
+      "Maya answers a Botox question at 9:47 PM and books the consult while the front desk is closed.",
+    videoSrc: "/demo/maya-medspa-demo-reel.mp4",
+    posterSrc: "/demo/maya-medspa-demo-reel.jpg",
   },
 
   comparison: {
